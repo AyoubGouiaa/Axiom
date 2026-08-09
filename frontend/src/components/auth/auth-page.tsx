@@ -19,7 +19,7 @@ export default function AuthPage() {
 
   if (!isSupabaseConfigured()) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center px-6 py-16">
+      <main className="flex min-h-dvh flex-col items-center justify-center px-6 py-16">
         <div className="w-full max-w-md rounded-2xl border border-bg-muted/70 bg-bg-primary/85 p-8 text-center shadow-warm">
           <AxiomLogo size={40} variant="static" />
           <h1 className="mt-6 font-serif text-3xl font-medium italic text-text-primary">
@@ -35,7 +35,7 @@ export default function AuthPage() {
   }
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center px-6 py-10 sm:py-12">
+    <main className="relative flex min-h-dvh flex-col items-center justify-center px-6 py-10 sm:py-12">
       <Link
         href="/"
         className="absolute left-6 top-6 inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-sans text-sm text-text-tertiary transition-colors duration-200 hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:left-8 sm:top-8"

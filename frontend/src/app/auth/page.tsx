@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AuthPage from "@/components/auth/auth-page";
+import DotBackground from "@/components/background/dot-background";
 
 export const metadata: Metadata = {
   title: "Sign in — AXIOM",
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function AuthPageRoute() {
-  return <AuthPage />;
+  return (
+    <>
+      <DotBackground />
+      <AuthPage />
+    </>
+  );
 }

@@ -23,6 +23,22 @@ type ApiErrorBody = {
   detail?: string;
 };
 
+async function handleResponse<T>(response: Response): Promise<T> {
+  if (!response.ok) {
+    let message = `Request failed with status ${response.status}.`;
+    try {
+      const body = (await response.json()) as ApiErrorBody;
+      if (typeof body.detail === "string" && body.detail !== "") {
+        message = body.detail;
+      }
+    } catch {
+      // Non-JSON error body — keep the default message.
+    }
+    throw new ApiError(response.status, message);
+  }
+  return (await response.json()) as T;
+}
+
 export async function apiGet<T>(path: string, accessToken?: string): Promise<T> {
   let response: Response;
   try {
@@ -38,18 +54,29 @@ export async function apiGet<T>(path: string, accessToken?: string): Promise<T> 
     throw new ApiError(0, "Could not reach the Axiom application server.");
   }
 
-  if (!response.ok) {
-    let message = `Request failed with status ${response.status}.`;
-    try {
-      const body = (await response.json()) as ApiErrorBody;
-      if (typeof body.detail === "string" && body.detail !== "") {
-        message = body.detail;
-      }
-    } catch {
-      // Non-JSON error body — keep the default message.
-    }
-    throw new ApiError(response.status, message);
+  return handleResponse<T>(response);
+}
+
+export async function apiPost<B, T>(
+  path: string,
+  body: B,
+  accessToken?: string
+): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+      },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new ApiError(0, "Could not reach the Axiom application server.");
   }
 
-  return (await response.json()) as T;
+  return handleResponse<T>(response);
 }
+

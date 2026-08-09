@@ -32,7 +32,7 @@ export default function AppShell({ user, children }: AppShellProps) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col">
       {/* Header */}
       <header className="sticky top-0 z-20 border-b border-bg-muted/60 bg-bg-primary/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between px-6 md:px-8">

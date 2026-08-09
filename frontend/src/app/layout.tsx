@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Space_Grotesk } from "next/font/google";
-import DotBackground from "@/components/background/dot-background";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -32,7 +31,6 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${cormorant.variable} antialiased`}
     >
       <body>
-        <DotBackground />
         {children}
       </body>
     </html>

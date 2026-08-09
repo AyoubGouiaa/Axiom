@@ -30,7 +30,7 @@ function Fade({ delay, children, className }: FadeProps) {
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center px-6 pb-20 pt-28 text-center">
+    <section className="relative flex min-h-dvh flex-col items-center justify-center px-6 pb-20 pt-28 text-center">
       <div className="flex w-full flex-col items-center">
         <div className="mb-10 flex items-center gap-5 text-text-primary md:mb-12">
           <AxiomLogo size={88} variant="hero" />

@@ -3,7 +3,7 @@ import Button from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-6 py-20 text-center">
+    <main className="flex min-h-dvh flex-col items-center justify-center px-6 py-20 text-center">
       {/* Large 404 */}
       <p className="font-serif italic font-medium text-[clamp(6rem,20vw,12rem)] leading-none text-bg-muted select-none">
         404
