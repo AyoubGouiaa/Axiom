@@ -1,0 +1,10 @@
+fastapi==0.141.1
+uvicorn==0.52.1
+pydantic==2.13.4
+pydantic-settings==2.15.0
+python-dotenv==1.2.2
+sqlmodel==0.0.39
+psycopg[binary]==3.3.4
+alembic==1.19.0
+PyJWT[crypto]==2.10.1
+cryptography==50.0.0

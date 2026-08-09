@@ -24,7 +24,7 @@ export default function DotBackground() {
         speed={reduced ? 0 : 0.8}
         transparent
         edgeFade={0.45}
-        opacity={0.7}
+        opacity={0.6}
       />
     </div>
   );

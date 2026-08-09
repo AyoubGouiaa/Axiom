@@ -11,14 +11,20 @@
   --color-bg-soft: #e8decd;
   --color-bg-muted: #ded3bf;
   --color-text-primary: #221c12;
-  --color-text-secondary: #716552;
+  --color-text-secondary: #575656;
   --color-text-tertiary: #a4977f;
   --color-accent: #221c12;
   --color-accent-hover: #3a3222;
   --color-dot: rgba(74, 60, 40, 0.08);
+  --color-success: #4f6b4f;
+  --color-success-soft: #e4ebe0;
+  --color-error: #b04a2a;
+  --color-error-soft: #f4e4d9;
+  --shadow-warm: 0 24px 70px -36px rgba(74, 60, 40, 0.45);
 }
 
 @layer base {
+
   *,
   ::after,
   ::before {
@@ -44,6 +50,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
