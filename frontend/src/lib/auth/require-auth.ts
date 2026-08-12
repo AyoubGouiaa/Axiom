@@ -1,5 +1,8 @@
 import { redirect } from "next/navigation";
-import { getServerSupabaseClient } from "@/lib/supabase/server";
+import {
+  getServerAccessToken,
+  getServerSupabaseClient,
+} from "@/lib/supabase/server";
 import { getMe, type AxiomUserProfile } from "@/lib/api/auth";
 
 /**
@@ -25,4 +28,24 @@ export async function requireUser(): Promise<AxiomUserProfile> {
   } catch {
     redirect("/auth");
   }
+}
+
+/**
+ * Guard for pages that need to call the FastAPI backend on the server.
+ *
+ * Same identity proof as `requireUser`, but also returns the access token so
+ * the page can call project APIs without reading the session a second time.
+ */
+export async function requireUserSession(): Promise<{
+  user: AxiomUserProfile;
+  accessToken: string;
+}> {
+  const user = await requireUser();
+  const accessToken = await getServerAccessToken();
+
+  if (!accessToken) {
+    redirect("/auth");
+  }
+
+  return { user, accessToken };
 }

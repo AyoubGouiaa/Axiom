@@ -21,6 +21,7 @@ export type RecentProject = {
 type SidebarProps = {
   fullName: string;
   recentProjects: RecentProject[];
+  activeProjectId?: string | null;
   onNewProject: () => void;
   collapsed: boolean;
   onToggle: () => void;
@@ -38,6 +39,7 @@ function initials(name: string) {
 export default function Sidebar({
   fullName,
   recentProjects,
+  activeProjectId,
   onNewProject,
   collapsed,
   onToggle,
@@ -158,13 +160,19 @@ export default function Sidebar({
                   : "space-y-1"
               }
             >
-              {recentProjects.map((project) =>
-                collapsed ? (
+              {recentProjects.map((project) => {
+                const isActive = project.id === activeProjectId;
+                return collapsed ? (
                   <li key={project.id}>
                     <Link
                       href={`/projects/${project.id}`}
                       title={project.title}
-                      className="flex h-9 w-9 items-center justify-center rounded-lg text-text-secondary transition-colors duration-150 hover:bg-bg-soft/60 hover:text-text-primary"
+                      aria-current={isActive ? "page" : undefined}
+                      className={`flex h-9 w-9 items-center justify-center rounded-lg transition-colors duration-150 ${
+                        isActive
+                          ? "bg-bg-soft/70 text-text-primary"
+                          : "text-text-secondary hover:bg-bg-soft/60 hover:text-text-primary"
+                      }`}
                     >
                       <FolderIcon className="h-[18px] w-[18px]" />
                     </Link>
@@ -173,13 +181,18 @@ export default function Sidebar({
                   <li key={project.id}>
                     <Link
                       href={`/projects/${project.id}`}
-                      className="block truncate rounded-lg px-3 py-2 font-sans text-sm text-text-secondary transition-colors duration-150 hover:bg-bg-soft/60 hover:text-text-primary"
+                      aria-current={isActive ? "page" : undefined}
+                      className={`block truncate rounded-lg px-3 py-2 font-sans text-sm transition-colors duration-150 ${
+                        isActive
+                          ? "bg-bg-soft/70 font-medium text-text-primary"
+                          : "text-text-secondary hover:bg-bg-soft/60 hover:text-text-primary"
+                      }`}
                     >
                       {project.title}
                     </Link>
                   </li>
-                )
-              )}
+                );
+              })}
             </ul>
           ) : collapsed ? null : (
             <p className="px-3 font-sans text-[13px] leading-relaxed text-text-tertiary/70">

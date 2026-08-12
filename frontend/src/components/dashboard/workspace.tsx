@@ -54,7 +54,7 @@ export default function Workspace({
         {submitError && (
           <p
             role="alert"
-            className="mt-3 text-center font-sans text-[13px] text-red-500/80"
+            className="mt-3 text-center font-sans text-[13px] text-error"
           >
             {submitError}
           </p>

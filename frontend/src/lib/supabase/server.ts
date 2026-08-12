@@ -40,3 +40,18 @@ export async function getServerSupabaseClient() {
     },
   });
 }
+
+/**
+ * Return the current session's Supabase access token, or `null` when there
+ * is no session.
+ *
+ * The proxy refreshes expired access tokens before Server Components render,
+ * so the token read here is normally fresh. Server-only.
+ */
+export async function getServerAccessToken(): Promise<string | null> {
+  const supabase = await getServerSupabaseClient();
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  return session?.access_token ?? null;
+}

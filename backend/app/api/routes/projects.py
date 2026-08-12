@@ -4,13 +4,15 @@ All endpoints are authenticated via ``CurrentUserDep`` (Supabase JWT →
 ``public.users`` row). The requesting user's UUID is used as ``user_id``
 for every read and write — the client never supplies it.
 
-POST /projects  — create a new project from a user idea
-GET  /projects  — list the current user's projects (recent-first, capped)
+POST /projects       — create a new project from a user idea
+GET  /projects       — list the current user's projects (recent-first, capped)
+GET  /projects/{id}  — fetch one of the current user's projects
 """
 
 from typing import Sequence
+from uuid import UUID
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException, status
 
 from app.core.security import CurrentUserDep
 from app.database.session import SessionDep
@@ -48,13 +50,13 @@ def create_project(
     """Create a new project owned by the authenticated user.
 
     The ``user_id`` is set from the verified JWT — never from the request body.
-    The project title is derived from ``payload.title`` (the raw idea text).
+    The full idea is stored verbatim on ``Project.idea``; the sidebar title is
+    derived from it via ``_title_from_idea``.
     """
-    title = _title_from_idea(payload.title)
-
     project = Project(
         user_id=current_user.id,
-        title=title,
+        title=_title_from_idea(payload.idea),
+        idea=payload.idea,
     )
     session.add(project)
     session.commit()
@@ -80,3 +82,24 @@ def list_projects(
         .limit(20)
     )
     return session.exec(statement).all()
+
+
+@router.get("/{project_id}", response_model=ProjectRead)
+def get_project(
+    project_id: UUID,
+    current_user: CurrentUserDep,
+    session: SessionDep,
+) -> Project:
+    """Return one of the authenticated user's projects.
+
+    Ownership is enforced server-side: a project that does not exist or does
+    not belong to ``current_user`` returns 404 — the same error either way,
+    so the response never reveals whether another user's project exists.
+    """
+    project = session.get(Project, project_id)
+    if project is None or project.user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Project not found",
+        )
+    return project

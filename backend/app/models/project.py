@@ -27,6 +27,8 @@ class Project(SQLModel, table=True):
 
     title: str = Field(min_length=1, max_length=200)
 
+    idea: str = Field(min_length=1, max_length=10000)
+
     created_at: datetime = Field(
         default_factory=utcnow,
         sa_type=DateTime(timezone=True),

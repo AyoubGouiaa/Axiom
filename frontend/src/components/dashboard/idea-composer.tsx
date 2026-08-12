@@ -12,9 +12,18 @@ import { SendIcon } from "./icons";
 
 const MAX_HEIGHT = 180;
 
+/**
+ * Grow the textarea to fit its content up to `MAX_HEIGHT`, then scroll.
+ *
+ * `overflowY` is switched to "auto" only when the content exceeds the maximum
+ * — keeping it always-on produced a phantom scrollbar at one line (the set
+ * height excluded the 1px border, leaving ~2px of overflow).
+ */
 const resize = (el: HTMLTextAreaElement) => {
   el.style.height = "auto";
-  el.style.height = `${Math.min(el.scrollHeight, MAX_HEIGHT)}px`;
+  const contentHeight = el.scrollHeight;
+  el.style.height = `${Math.min(contentHeight, MAX_HEIGHT)}px`;
+  el.style.overflowY = contentHeight > MAX_HEIGHT ? "auto" : "hidden";
 };
 
 export type IdeaComposerHandle = {
@@ -96,7 +105,7 @@ export default function IdeaComposer({
         aria-label={placeholder}
         disabled={disabled}
         className="composer-scroll w-full resize-none rounded-2xl border border-bg-muted bg-bg-warm/70 py-4 pl-5 pr-14 font-sans text-[15px] leading-relaxed text-text-primary shadow-warm backdrop-blur-sm transition-shadow duration-300 placeholder:text-text-tertiary/70 focus:border-accent/40 focus:outline-none focus:ring-4 focus:ring-accent/10 disabled:opacity-60"
-        style={{ maxHeight: MAX_HEIGHT, overflowY: "auto", overflowX: "hidden" }}
+        style={{ maxHeight: MAX_HEIGHT, overflowX: "hidden" }}
       />
       <button
         type="submit"

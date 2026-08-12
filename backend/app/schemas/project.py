@@ -12,7 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class ProjectCreate(BaseModel):
-    title: str = Field(min_length=1, max_length=200)
+    idea: str = Field(min_length=1, max_length=10000)
 
 
 class ProjectRead(BaseModel):
@@ -21,6 +21,7 @@ class ProjectRead(BaseModel):
     id: UUID
     user_id: UUID
     title: str
+    idea: str
     created_at: datetime
     updated_at: datetime
 
