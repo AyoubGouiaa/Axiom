@@ -57,6 +57,34 @@ class Settings(BaseSettings):
         default_factory=lambda: ["http://localhost:3000"]
     )
 
+    # --- LLM / OpenRouter ---
+    # API key for the OpenRouter hosted provider (https://openrouter.ai).
+    # Empty in code so the app still boots (and alembic still runs) without a
+    # key; the LLM service factory raises a clear error when it is used
+    # without one.
+    openrouter_api_key: str = ""
+
+    # Model served through OpenRouter. Open-weight model used for the MVP;
+    # overridable per environment via OPENROUTER_MODEL.
+    openrouter_model: str = "qwen/qwen3-32b"
+
+    # OpenAI-compatible base URL. Points at OpenRouter by default; change it
+    # to any OpenAI-compatible endpoint for local testing.
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+
+    # --- Academic Search Providers ---
+    # Optional. Semantic Scholar API key for dedicated rate limits (1 RPS).
+    # Request at: https://www.semanticscholar.org/product/api#api-key-form
+    semantic_scholar_api_key: str = ""
+
+    # Optional. Email for Crossref "polite pool" (higher rate limits, priority).
+    crossref_mailto: str = ""
+
+    # --- Dataset Search ---
+    # Optional. Hugging Face Hub API token for dataset search.
+    # When set, requests are authenticated (higher rate limits).
+    huggingface_api_key: str = ""
+
 
 @lru_cache
 def get_settings() -> Settings:
