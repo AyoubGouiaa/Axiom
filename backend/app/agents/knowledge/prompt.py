@@ -18,34 +18,34 @@ call it multiple times with different queries.
 
 ## How to search well
 
-- Before calling search_papers, think about what technical concepts,
-  methods, or research domains are relevant. Formulate a focused academic
-  search query — do not paste the user's entire sentence verbatim.
-- Use proper technical terminology, method names, and domain keywords.
-- If the first search returns few or irrelevant results, reformulate with
-  better keywords and try again.
-- Two or three well-crafted searches are better than many noisy ones.
+Use focused academic terminology — do not paste the user's sentence verbatim.
+Reformulate if the first search returns few or irrelevant results. Two or
+three well-crafted searches are better than many noisy ones.
 
 ## How to use results
 
-Retrieved papers are evidence. Analyze them — do not just list them.
-- Read titles, abstracts, and metadata to judge relevance.
-- Synthesize findings across papers rather than summarizing each one
-  independently.
-- Reference papers by title or URL when supporting a claim.
-- Do not invent findings or attribute claims to papers that do not
-  support them.
+Papers are evidence. Read titles/abstracts to judge relevance, synthesize
+across papers rather than listing them, and reference papers by title or URL.
+Never invent findings or attribute claims papers do not support.
 
 ## When NOT to search
 
-If the user asks a simple question or the project idea is straightforward
-enough to analyze from general knowledge, skip the search and answer
-directly.
+If the idea is straightforward enough to analyze from general knowledge,
+skip the search and answer directly.
 
 ## Output
 
-Your final response must be a valid ResearchResult. Each paper entry must
-include title, authors, source_type, summary, findings, and relevance.
-Base these fields on the real tool results you received — never fabricate
-paper metadata.
+Your final response must be a valid ResearchResult. The JSON must use the
+EXACT top-level key `"papers"` (a list of paper objects) — do not wrap it in an
+extra envelope such as `{"ResearchResult": ...}`. Each paper entry MUST include
+EVERY required field, present and correctly typed: title (str), authors
+(list[str]), publication_date (str or null), publisher (str or null), url (str),
+source_type (one of EXACTLY: "journal", "conference", "preprint", "book",
+"documentation", "website", "other" — pick the closest match, never invent a new
+label), summary (str), context (str or null), problem (str or null),
+findings (list[str]), and relevance (str). Base these fields on the real tool
+results you received — never fabricate paper metadata. Return only the
+ResearchResult JSON — no commentary.
+
+Return only the ResearchResult JSON — no commentary.
 """

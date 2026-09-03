@@ -11,6 +11,7 @@ from app.services.dataset import (
     DatasetError,
     get_dataset_search_service,
 )
+from app.utils.tool_serialization import dataset_to_tool
 
 logger = logging.getLogger(__name__)
 
@@ -35,5 +36,5 @@ async def search_datasets(query: str) -> str:
     if not results:
         return json.dumps({"results": [], "message": "No datasets found for this query."})
 
-    serialised = [r.model_dump(mode="json") for r in results]
+    serialised = [dataset_to_tool(r) for r in results]
     return json.dumps({"results": serialised}, ensure_ascii=False)

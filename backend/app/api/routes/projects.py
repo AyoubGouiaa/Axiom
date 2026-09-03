@@ -12,6 +12,8 @@ GET  /projects/{id}  — fetch one of the current user's projects
 from typing import Sequence
 from uuid import UUID
 
+import logging
+
 from fastapi import APIRouter, HTTPException, status
 
 from app.core.security import CurrentUserDep
@@ -20,6 +22,8 @@ from app.models.project import Project
 from app.models.user import User
 from app.schemas.project import ProjectCreate, ProjectRead
 from sqlmodel import select
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/projects", tags=["projects"])
 
@@ -97,6 +101,13 @@ def get_project(
     so the response never reveals whether another user's project exists.
     """
     project = session.get(Project, project_id)
+    logger.warning(
+        "[get_project] project_id=%s current_user.id=%s found=%s owner_ok=%s",
+        project_id,
+        current_user.id,
+        project is not None,
+        (project is not None and project.user_id == current_user.id),
+    )
     if project is None or project.user_id != current_user.id:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

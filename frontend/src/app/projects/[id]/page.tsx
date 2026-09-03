@@ -19,6 +19,10 @@ export default async function ProjectPage({ params }: Props) {
   const { user, accessToken } = await requireUserSession();
   const { id } = await params;
 
+  console.log("[ProjectPage] id param:", id);
+  console.log("[ProjectPage] token prefix:", accessToken?.substring(0, 20));
+  console.log("[ProjectPage] user.id:", user.id);
+
   let recentProjects: ProjectRead[] = [];
   let project: ProjectRead | null = null;
   try {
@@ -26,7 +30,15 @@ export default async function ProjectPage({ params }: Props) {
       getProjects(accessToken),
       getProject(id, accessToken),
     ]);
+    console.log("[ProjectPage] getProject succeeded, project.id:", project?.id, "user_id:", project?.user_id);
+    console.log("[ProjectPage] recentProjects count:", recentProjects.length);
+    console.log("[ProjectPage] recentProjects ids:", recentProjects.map((p) => p.id).join(","));
   } catch (error) {
+    console.log("[ProjectPage] CATCH error:", error);
+    console.log("[ProjectPage] error instanceof ApiError:", error instanceof ApiError);
+    if (error instanceof ApiError) {
+      console.log("[ProjectPage] error.status:", error.status, "error.message:", error.message);
+    }
     if (error instanceof ApiError && error.status === 404) {
       notFound();
     }
@@ -46,7 +58,7 @@ export default async function ProjectPage({ params }: Props) {
       recentProjects={recentProjects}
       activeProjectId={project.id}
     >
-      <ProjectWorkspace idea={project.idea} />
+      <ProjectWorkspace projectId={project.id} idea={project.idea} />
     </ProjectShell>
   );
 }

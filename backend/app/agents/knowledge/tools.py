@@ -11,6 +11,7 @@ from app.services.search import (
     SearchError,
     get_academic_search_service,
 )
+from app.utils.tool_serialization import paper_to_tool
 
 logger = logging.getLogger(__name__)
 
@@ -27,7 +28,7 @@ async def search_papers(query: str) -> str:
     """
     try:
         service: AcademicSearchService = get_academic_search_service()
-        results: list[PaperSearchResult] = await service.search(query, limit=10)
+        results: list[PaperSearchResult] = await service.search(query, limit=8)
     except SearchError as exc:
         logger.warning("search_papers failed for query=%r: %s", query, exc)
         return json.dumps({"error": str(exc), "results": []})
@@ -35,5 +36,5 @@ async def search_papers(query: str) -> str:
     if not results:
         return json.dumps({"results": [], "message": "No results found for this query."})
 
-    serialised = [r.model_dump(mode="json") for r in results]
+    serialised = [paper_to_tool(r) for r in results]
     return json.dumps({"results": serialised}, ensure_ascii=False)

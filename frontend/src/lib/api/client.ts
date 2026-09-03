@@ -40,9 +40,11 @@ async function handleResponse<T>(response: Response): Promise<T> {
 }
 
 export async function apiGet<T>(path: string, accessToken?: string): Promise<T> {
+  const url = `${API_BASE_URL}${path}`;
+  console.log("[apiGet] URL:", url, "hasToken:", !!accessToken);
   let response: Response;
   try {
-    response = await fetch(`${API_BASE_URL}${path}`, {
+    response = await fetch(url, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -50,10 +52,12 @@ export async function apiGet<T>(path: string, accessToken?: string): Promise<T> 
       },
       cache: "no-store",
     });
-  } catch {
+  } catch (e) {
+    console.log("[apiGet] FETCH FAILED:", e);
     throw new ApiError(0, "Could not reach the Axiom application server.");
   }
 
+  console.log("[apiGet] response.status:", response.status);
   return handleResponse<T>(response);
 }
 

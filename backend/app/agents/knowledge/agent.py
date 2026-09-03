@@ -1,6 +1,5 @@
 """AXIOM Knowledge / Research Papers Agent."""
 
-import json
 import logging
 from typing import Any
 
@@ -10,12 +9,12 @@ from langchain_core.messages import (
     SystemMessage,
     ToolMessage,
 )
-from langchain_openai import ChatOpenAI
 
 from app.agents.knowledge.prompt import SYSTEM_PROMPT
 from app.agents.knowledge.tools import search_papers
-from app.core.config import settings
 from app.schemas.research import ResearchResult
+from app.services.llm import get_chat_model
+from app.utils.normalize import normalize_and_validate
 
 logger = logging.getLogger(__name__)
 
@@ -27,12 +26,7 @@ class KnowledgeAgent:
     """Research agent that searches for papers and produces a structured ResearchResult."""
 
     def __init__(self) -> None:
-        self.model = ChatOpenAI(
-            model=settings.openrouter_model,
-            api_key=settings.openrouter_api_key,
-            base_url=settings.openrouter_base_url,
-            temperature=0.2,
-        ).bind_tools([search_papers])
+        self.model = get_chat_model().bind_tools([search_papers])
 
         self.structured_model = self.model.with_structured_output(ResearchResult)
 
@@ -79,19 +73,19 @@ class KnowledgeAgent:
                 _MAX_TOOL_ROUNDS,
             )
 
-        # --- Structured output conversion ---
+        # --- Finalization: prefer local parsing of the final LLM response ---
+        # When the final no-tool response already contains the requested JSON
+        # (or a deterministic, unambiguous envelope of it), validating it
+        # locally avoids a second (expensive) LLM generation.
+        structured_response = normalize_and_validate(response.content, ResearchResult)
+        if structured_response is not None:
+            return structured_response
+
+        # --- Fallback: structured-output LLM call over the full conversation ---
         try:
-            structured_response: ResearchResult = await self.structured_model.ainvoke(
-                messages
-            )
+            structured_response = await self.structured_model.ainvoke(messages)
         except Exception:
             logger.exception("Failed to parse ResearchResult from LLM response")
-            # Fall back: try to extract from the last AI message content
-            last_content = response.content if isinstance(response.content, str) else ""
-            try:
-                parsed = json.loads(last_content)
-                structured_response = ResearchResult.model_validate(parsed)
-            except Exception:
-                structured_response = ResearchResult(papers=[])
+            structured_response = ResearchResult(papers=[])
 
         return structured_response

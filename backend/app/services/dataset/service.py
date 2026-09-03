@@ -37,6 +37,9 @@ class DatasetSearchService:
             except DatasetError as exc:
                 logger.debug("Provider %s failed: %s", p.name, exc)
                 provider_results.append((p.name, exc))
+            except Exception as exc:
+                logger.warning("Provider %s raised unexpected error: %s", p.name, exc)
+                provider_results.append((p.name, DatasetError(f"{p.name}: {exc}")))
 
         await asyncio.gather(
             *[_call_provider(p) for p in self._providers],

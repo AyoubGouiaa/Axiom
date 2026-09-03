@@ -39,8 +39,8 @@ def _build_result(ds: DatasetInfo) -> DatasetSearchResult:
         url=url,
         source_provider="huggingface",
         last_modified=last_modified,
-        gated=ds.gated or False,
-        private=ds.private or False,
+        gated=bool(ds.gated) if ds.gated is not None else False,
+        private=bool(ds.private) if ds.private is not None else False,
     )
 
 
@@ -63,13 +63,15 @@ class HuggingFaceProvider(DatasetProvider):
                     full=False,
                 )
             )
+            results = [_build_result(ds) for ds in datasets if not ds.private]
         except HfHubHTTPError as exc:
             logger.debug("HuggingFace HTTP error for query=%r: %s", query, exc)
             raise DatasetError(f"HuggingFace HTTP error: {exc}") from exc
+        except DatasetError:
+            raise
         except Exception as exc:
             logger.debug("HuggingFace error for query=%r: %s", query, exc)
             raise DatasetError(f"HuggingFace error: {exc}") from exc
 
-        results = [_build_result(ds) for ds in datasets if not ds.private]
         logger.debug("HuggingFace query=%r returned %d results", query, len(results))
         return results

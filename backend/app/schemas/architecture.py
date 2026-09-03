@@ -1,9 +1,13 @@
 """Architecture Agent output contract.
 
-Defines what the Architecture Agent is allowed/expected to return: the
-proposed technical architecture and technology choices for the project. This
-is the formal Pydantic contract — the LLM receives it as its response schema
-and the reply is validated against it before leaving the LLM service.
+Defines what the Architecture Agent is allowed/expected to return: a small set
+of candidate technical architectures (grounded in the project idea, research,
+and dataset context), an explicit selection of exactly ONE best candidate, and
+the reason for that selection. Only the ``selected_architecture`` is passed
+downstream to the Roadmap Agent.
+
+This is the formal Pydantic contract — the LLM receives it as its response
+schema and the reply is validated against it before leaving the LLM service.
 """
 
 from pydantic import BaseModel, Field
@@ -38,11 +42,11 @@ class ArchitectureDecision(BaseModel):
     )
 
 
-class ArchitectureResult(BaseModel):
-    """Structured output of the Architecture Agent."""
+class ArchitectureCandidate(BaseModel):
+    """A single candidate technical architecture."""
 
-    architecture_style: str = Field(
-        description="Architecture style/pattern (e.g. 'layered', 'event-driven')"
+    style: str = Field(
+        description="Architecture style/pattern (e.g. 'layered', 'microservices', 'event-driven')"
     )
     overview: str = Field(description="Short description of the proposed architecture")
     components: list[ArchitectureComponent] = Field(
@@ -52,5 +56,19 @@ class ArchitectureResult(BaseModel):
         description="Communication/data flow between components at a useful level"
     )
     decisions: list[ArchitectureDecision] = Field(
-        description="Important architectural decisions"
+        description="Key architectural decisions with rationale and trade-offs"
+    )
+
+
+class ArchitectureResult(BaseModel):
+    """Structured output of the Architecture Agent: candidates + one selection."""
+
+    candidates: list[ArchitectureCandidate] = Field(
+        description="The small set of distinct viable architecture candidates considered"
+    )
+    selected_architecture: ArchitectureCandidate = Field(
+        description="Exactly ONE chosen architecture, of the best fit for the project"
+    )
+    selection_reason: str = Field(
+        description="Concise explanation of why the selected architecture was chosen over the alternatives"
     )

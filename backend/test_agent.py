@@ -7,7 +7,7 @@ async def main() -> None:
     agent = DatasetAgent()
 
     result = await agent.run(
-        "I’m building a machine-learning component for AXIOM that needs to classify software requirements into functional requirements, non-functional requirements, and security requirements. I need 5 suitable public datasets that could realistically be used to train or evaluate such a model. For each dataset, give me its name, owner, description, type of data, relevant characteristics, URL, and explain exactly how it could be used for this classification task. Prioritize datasets specifically related to software requirements or requirements engineering, and rank the results from most to least relevant."
+        "I am building a machine learning project for binary sentiment analysis of English movie reviews. I need publicly available datasets that can be used to train and evaluate a model that classifies movie reviews as positive or negative. Find relevant datasets, prioritize datasets with labeled sentiment classes, and provide the dataset name, description, source, task type, modalities, approximate size, and license when available. Prefer well-known, actively available datasets suitable for machine-learning experimentation."
     )
 
     print(result)

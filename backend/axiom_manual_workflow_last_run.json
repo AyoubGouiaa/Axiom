@@ -1,0 +1,22 @@
+{
+  "idea": "A web app that helps university students find, evaluate, and match open datasets and research papers for their final-year projects.",
+  "workflow_seconds": 326.7003573000002,
+  "parallel_kd_seconds": 119.94271130000016,
+  "sequential_kd_equivalent_seconds": 206.47950029999993,
+  "parallelism_saved_seconds": 86.53678899999977,
+  "critical_path_seconds": 322.0855528000011,
+  "agents": {
+    "knowledge": 86.53678899999977,
+    "dataset": 119.94271130000016,
+    "architecture": 62.11622030000035,
+    "roadmap": 96.59085290000075,
+    "system_design": 43.435768299999836
+  },
+  "result_types": {
+    "knowledge": "ResearchResult",
+    "dataset": "DatasetResult",
+    "architecture": "ArchitectureResult",
+    "roadmap": "RoadmapResult",
+    "system_design": "SystemDesignResult"
+  }
+}
