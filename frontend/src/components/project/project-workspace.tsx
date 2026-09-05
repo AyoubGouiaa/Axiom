@@ -251,6 +251,11 @@ export default function ProjectWorkspace({
             const arts = await getArtifacts(projectId, activeRunId, accessToken);
             setArtifacts(arts);
             setStatus("done");
+            // Single-shot refresh at this natural completion boundary so the
+            // server re-renders and the sidebar picks up the LLM-generated
+            // project title the backend patches in the background. Not a loop —
+            // the status already left "executing" and never re-enters it.
+            router.refresh();
           } catch (error) {
             setErrorMessage(translateWorkflowError(error));
             setStatus("error");
@@ -265,7 +270,7 @@ export default function ProjectWorkspace({
         setErrorMessage("Workflow cancelled. You can start a new generation anytime.");
       }
     });
-  }, [streamState, status, projectId, activeRunId, accessToken]);
+  }, [streamState, status, projectId, activeRunId, accessToken, router]);
 
   // Polling Fallback
   useEffect(() => {
@@ -284,6 +289,8 @@ export default function ProjectWorkspace({
           if (active) {
             setArtifacts(arts);
             setStatus("done");
+            // Same single-shot sidebar title sync as the SSE path.
+            router.refresh();
           }
         } else if (run.status === "FAILED") {
           if (active) {
@@ -300,7 +307,7 @@ export default function ProjectWorkspace({
       active = false;
       clearInterval(interval);
     };
-  }, [status, projectId, accessToken]);
+  }, [status, projectId, accessToken, router]);
 
   const showExecutionUI = status === "executing" || status === "polling" || status === "transitioning";
   const isPolling = status === "polling";

@@ -3,14 +3,14 @@ import type { RoadmapResult, RoadmapPhase, RoadmapStep } from "@/lib/api/types";
 function Step({ step }: { step: RoadmapStep }) {
   return (
     <div className="flex items-start gap-3.5">
-      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-bg-muted font-sans text-[11px] font-semibold text-text-tertiary">
+      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-bg-muted font-sans text-[12px] font-semibold text-text-tertiary">
         {step.step_number}
       </span>
       <div className="min-w-0">
         <h5 className="font-sans text-[15px] font-semibold text-text-primary">
           {step.title}
         </h5>
-        <p className="mt-1 max-w-3xl font-sans text-[14px] leading-[1.7] text-text-secondary">
+        <p className="mt-1 max-w-3xl font-sans text-[15px] leading-[1.7] text-text-secondary">
           {step.explanation}
         </p>
 
@@ -19,7 +19,7 @@ function Step({ step }: { step: RoadmapStep }) {
             {step.tasks.map((task, i) => (
               <li
                 key={i}
-                className="flex gap-2.5 font-sans text-[13px] leading-relaxed text-text-secondary"
+                className="flex gap-2.5 font-sans text-[14px] leading-relaxed text-text-secondary"
               >
                 <span className="mt-[0.45em] h-1 w-1 shrink-0 rounded-full bg-text-tertiary/50" />
                 <span className="max-w-3xl">{task}</span>
@@ -29,12 +29,12 @@ function Step({ step }: { step: RoadmapStep }) {
         )}
 
         {step.expected_result && (
-          <p className="mt-2.5 font-sans text-[12px] italic leading-relaxed text-text-tertiary">
+          <p className="mt-2.5 font-sans text-[13px] italic leading-relaxed text-text-tertiary">
             Expected result: {step.expected_result}
           </p>
         )}
         {step.completion_criteria && (
-          <p className="mt-1 font-sans text-[12px] italic leading-relaxed text-text-tertiary">
+          <p className="mt-1 font-sans text-[13px] italic leading-relaxed text-text-tertiary">
             Done when: {step.completion_criteria}
           </p>
         )}
@@ -54,7 +54,7 @@ function PhaseSection({ phase }: { phase: RoadmapPhase }) {
           <h4 className="font-sans text-[17px] font-semibold leading-snug text-text-primary">
             {phase.title}
           </h4>
-          <p className="mt-1 max-w-3xl font-sans text-[14px] leading-[1.7] text-text-secondary">
+          <p className="mt-1 max-w-3xl font-sans text-[15px] leading-[1.7] text-text-secondary">
             {phase.description}
           </p>
         </div>
@@ -62,10 +62,10 @@ function PhaseSection({ phase }: { phase: RoadmapPhase }) {
 
       {phase.goal && (
         <div className="ml-[1.75rem] max-w-3xl">
-          <p className="mb-1 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
+          <p className="mb-1 font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
             Goal
           </p>
-          <p className="font-sans text-[14px] leading-[1.7] text-text-secondary">
+          <p className="font-sans text-[15px] leading-[1.7] text-text-secondary">
             {phase.goal}
           </p>
         </div>
@@ -73,14 +73,14 @@ function PhaseSection({ phase }: { phase: RoadmapPhase }) {
 
       {phase.prerequisites.length > 0 && (
         <div className="ml-[1.75rem] max-w-3xl">
-          <p className="mb-2 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
+          <p className="mb-2 font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
             Prerequisites
           </p>
           <ul className="space-y-1.5">
             {phase.prerequisites.map((p, i) => (
               <li
                 key={i}
-                className="flex gap-2.5 font-sans text-[13px] leading-relaxed text-text-tertiary"
+                className="flex gap-2.5 font-sans text-[14px] leading-relaxed text-text-tertiary"
               >
                 <span className="mt-[0.45em] h-1 w-1 shrink-0 rounded-full bg-text-tertiary/40" />
                 <span>{p}</span>
@@ -97,7 +97,7 @@ function PhaseSection({ phase }: { phase: RoadmapPhase }) {
       </div>
 
       {phase.completion_criteria && (
-        <p className="ml-[1.75rem] max-w-3xl border-l-2 border-bg-muted pl-4 font-sans text-[13px] italic leading-relaxed text-text-tertiary">
+        <p className="ml-[1.75rem] max-w-3xl border-l-2 border-bg-muted pl-4 font-sans text-[14px] italic leading-relaxed text-text-tertiary">
           Phase complete when: {phase.completion_criteria}
         </p>
       )}
@@ -114,7 +114,7 @@ export default function RoadmapArtifact({
     <div className="space-y-10">
       {content.project_goal && (
         <div className="max-w-3xl">
-          <p className="mb-1 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
+          <p className="mb-1 font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
             Project goal
           </p>
           <p className="font-sans text-[17px] font-semibold leading-snug text-text-primary">

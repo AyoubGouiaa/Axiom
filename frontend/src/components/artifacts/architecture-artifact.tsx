@@ -11,15 +11,15 @@ function ComponentRow({ component }: { component: ArchitectureComponent }) {
         <span className="font-sans text-[15px] font-semibold text-text-primary">
           {component.name}
         </span>
-        <span className="font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-text-tertiary">
+        <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-text-tertiary">
           {component.layer}
         </span>
       </div>
-      <p className="mt-1 max-w-3xl font-sans text-[14px] leading-[1.7] text-text-secondary">
+      <p className="mt-1 max-w-3xl font-sans text-[15px] leading-[1.7] text-text-secondary">
         {component.responsibility}
       </p>
       {component.technologies.length > 0 && (
-        <p className="mt-1.5 font-sans text-[12px] leading-relaxed text-text-tertiary">
+        <p className="mt-1.5 font-sans text-[13px] leading-relaxed text-text-tertiary">
           <span className="font-semibold uppercase tracking-[0.12em]">
             Tech
           </span>
@@ -39,7 +39,7 @@ function ArchitectureSection({
   return (
     <div className="space-y-9">
       <div>
-        <p className="mb-1 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
+        <p className="mb-1 font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
           Pattern
         </p>
         <p className="font-sans text-[17px] font-semibold text-text-primary">
@@ -53,7 +53,7 @@ function ArchitectureSection({
 
       {candidate.components.length > 0 && (
         <div>
-          <p className="mb-2 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
+          <p className="mb-2 font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
             Components
           </p>
           <div className="divide-y divide-bg-muted">
@@ -66,16 +66,16 @@ function ArchitectureSection({
 
       {candidate.data_flow.length > 0 && (
         <div>
-          <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
+          <p className="mb-3 font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
             Data flow
           </p>
           <ol className="space-y-2.5">
             {candidate.data_flow.map((flow, i) => (
               <li
                 key={i}
-                className="flex gap-3 font-sans text-[14px] leading-relaxed text-text-primary"
+                className="flex gap-3 font-sans text-[15px] leading-relaxed text-text-primary"
               >
-                <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-bg-muted font-sans text-[11px] font-semibold text-text-tertiary">
+                <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-bg-muted font-sans text-[12px] font-semibold text-text-tertiary">
                   {i + 1}
                 </span>
                 <span className="max-w-3xl">{flow}</span>
@@ -87,7 +87,7 @@ function ArchitectureSection({
 
       {candidate.decisions.length > 0 && (
         <div>
-          <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
+          <p className="mb-3 font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
             Key decisions
           </p>
           <div className="divide-y divide-bg-muted">
@@ -97,7 +97,7 @@ function ArchitectureSection({
                   {d.decision}
                 </p>
                 {d.rationale && (
-                  <p className="mt-1 max-w-3xl font-sans text-[14px] leading-[1.7] text-text-secondary">
+                  <p className="mt-1 max-w-3xl font-sans text-[15px] leading-[1.7] text-text-secondary">
                     {d.rationale}
                   </p>
                 )}
@@ -106,7 +106,7 @@ function ArchitectureSection({
                     {d.tradeoffs.map((t, j) => (
                       <li
                         key={j}
-                        className="flex gap-2.5 font-sans text-[13px] leading-relaxed text-text-tertiary"
+                        className="flex gap-2.5 font-sans text-[14px] leading-relaxed text-text-tertiary"
                       >
                         <span className="mt-[0.45em] h-1 w-1 shrink-0 rounded-full bg-text-tertiary/50" />
                         {t}
@@ -134,7 +134,7 @@ export default function ArchitectureArtifact({
 
       {content.selection_reason && (
         <div className="border-l-2 border-bg-muted pl-6">
-          <p className="mb-1 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
+          <p className="mb-1 font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
             Why this architecture
           </p>
           <p className="max-w-3xl font-sans text-[15px] leading-[1.75] text-text-secondary">
@@ -145,7 +145,7 @@ export default function ArchitectureArtifact({
 
       {content.candidates.length > 1 && (
         <details className="group">
-          <summary className="cursor-pointer font-sans text-[13px] font-medium text-text-tertiary transition-colors hover:text-text-primary">
+          <summary className="cursor-pointer font-sans text-[14px] font-medium text-text-tertiary transition-colors hover:text-text-primary">
             View other considered architectures ({content.candidates.length - 1}
             )
           </summary>

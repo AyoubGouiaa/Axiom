@@ -22,35 +22,44 @@ export type NodeStatus = "idle" | "queued" | "active" | "completed" | "failed";
 /**
  * Icon variants the node cards can render for a curated activity.
  * Derived on the frontend from the backend's canonical `category` slug.
+ * Each value references a locally bundled Lordicon Lottie animation (see
+ * AnimatedActivityIcon). The backend never knows about icons.
  */
 export type ActivityIcon =
-  | "search"
-  | "thinking"
-  | "analyze"
-  | "plan"
-  | "design"
+  | "brain"
+  | "target"
+  | "magnifier"
+  | "document"
+  | "compare"
+  | "network"
+  | "filter"
+  | "compass"
+  | "cubes"
+  | "organization"
+  | "checklist"
+  | "cog"
   | "check"
-  | "fail";
+  | "warning";
 
 /** Deterministic frontend icon selection from a backend activity category. */
 export const ACTIVITY_CATEGORY_ICON: Record<string, ActivityIcon> = {
-  understanding: "thinking",
-  identifying: "thinking",
-  searching: "search",
-  reviewing: "analyze",
-  comparing: "analyze",
-  connecting: "analyze",
-  synthesizing: "analyze",
-  narrowing: "analyze",
-  exploring: "search",
-  defining: "design",
-  structuring: "design",
-  refining: "design",
-  preparing: "design",
-  finalizing: "thinking",
-  working: "analyze",
+  understanding: "brain",
+  identifying: "target",
+  searching: "magnifier",
+  reviewing: "document",
+  comparing: "compare",
+  connecting: "network",
+  synthesizing: "network",
+  narrowing: "filter",
+  exploring: "compass",
+  defining: "cubes",
+  structuring: "organization",
+  refining: "filter",
+  preparing: "checklist",
+  finalizing: "checklist",
+  working: "cog",
   completed: "check",
-  failed: "fail",
+  failed: "warning",
 };
 
 export const WORKFLOW_NODES = [

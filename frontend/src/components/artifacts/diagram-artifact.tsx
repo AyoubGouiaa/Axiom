@@ -34,7 +34,7 @@ export default function DiagramArtifact({
             secondaryColor: "#f6f0e6",
             tertiaryColor: "#e8decd",
             fontFamily: "Space Grotesk, ui-sans-serif, system-ui, sans-serif",
-            fontSize: "13px",
+            fontSize: "14px",
           },
           securityLevel: "strict",
           flowchart: { curve: "basis", htmlLabels: true },
@@ -66,18 +66,18 @@ export default function DiagramArtifact({
   if (error) {
     return (
       <div className="space-y-3">
-        <p className="font-sans text-[14px] leading-relaxed text-text-secondary">
+        <p className="font-sans text-[15px] leading-relaxed text-text-secondary">
           {content.explanation}
         </p>
         <div className="rounded-xl border border-error/20 bg-error-soft/30 px-5 py-4">
-          <p className="font-sans text-[13px] text-error">
+          <p className="font-sans text-[14px] text-error">
             The diagram could not be rendered.
           </p>
           <details className="mt-2">
-            <summary className="cursor-pointer font-sans text-[12px] text-text-tertiary hover:text-text-secondary">
+            <summary className="cursor-pointer font-sans text-[13px] text-text-tertiary hover:text-text-secondary">
               View diagram source
             </summary>
-            <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-lg bg-bg-primary p-3 font-mono text-[12px] text-text-secondary">
+            <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-lg bg-bg-primary p-3 font-mono text-[13px] text-text-secondary">
               {content.mermaid_code}
             </pre>
           </details>
@@ -89,14 +89,14 @@ export default function DiagramArtifact({
   return (
     <div className="space-y-4">
       {content.explanation && (
-        <p className="font-sans text-[14px] leading-relaxed text-text-secondary">
+        <p className="font-sans text-[15px] leading-relaxed text-text-secondary">
           {content.explanation}
         </p>
       )}
       <div className="overflow-x-auto rounded-xl border border-bg-muted bg-bg-warm/30 p-4">
         <div ref={containerRef} className="flex justify-center" />
         {!rendered && !error && (
-          <p className="text-center font-sans text-[13px] text-text-tertiary italic">
+          <p className="text-center font-sans text-[14px] text-text-tertiary italic">
             Rendering diagram…
           </p>
         )}

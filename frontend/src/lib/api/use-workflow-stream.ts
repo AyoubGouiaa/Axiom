@@ -29,6 +29,33 @@ export type NodeState = {
 };
 
 /**
+ * Deterministic progress floor for each backend-reported activity stage.
+ *
+ * The backend announces progress through `agent.activity` events carrying a
+ * `category` slug (e.g. "reviewing", "finalizing"). LLM-heavy agents emit few
+ * tool/progress events, so without stage awareness their nodes would sit low
+ * until a terminal event then jump to 100%. Applying `max(progress, floor)` on
+ * every activity event makes the bar climb deterministically with narrative
+ * depth without ever moving backwards. `working` is a heartbeat — floor 0.
+ */
+const STAGE_PROGRESS_FLOOR: Record<string, number> = {
+  working: 0,
+  understanding: 5,
+  identifying: 15,
+  searching: 25,
+  exploring: 25,
+  reviewing: 40,
+  comparing: 55,
+  synthesizing: 75,
+  narrowing: 75,
+  defining: 75,
+  structuring: 80,
+  finalizing: 90,
+  completed: 90,
+  failed: 90,
+};
+
+/**
  * Curated, backend-driven activity for a node. The backend decides what to
  * show (via `agent.activity` events); the frontend only stores the latest
  * event per node and maps its `category` slug to a display icon.
@@ -146,12 +173,18 @@ function streamReducer(state: StreamState, action: StreamAction): StreamState {
         break;
       case "agent.activity": {
         // Backend-curated activity: display as-is (last-wins), never build a
-        // feed entry, never touch progress. Only lights the node up if idle.
+        // feed entry. The node's progress is raised to the stage floor so the
+        // bar reflects narrative depth even for tool-light agents. Only lights
+        // the node up if idle.
         if (newNode.status === "idle" || newNode.status === "queued") {
           newNode.status = "active";
           if (!newNode.startedAt) newNode.startedAt = now;
         }
         const category = event.category ?? "working";
+        const categoryFloor = STAGE_PROGRESS_FLOOR[category] ?? 0;
+        if (categoryFloor > newNode.progress) {
+          newNode.progress = categoryFloor;
+        }
         const isTerminal = category === "completed" || category === "failed";
         newState = {
           ...newState,

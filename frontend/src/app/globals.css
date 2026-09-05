@@ -221,3 +221,14 @@
   opacity: 0;
   transition: opacity 200ms ease;
 }
+
+/* ── Lordicon animated activity icons (scoped, UI-only) ──────────
+   The `<lord-icon>` host defaults to 32px via its own shadow `:host` rule;
+   pin it to a fixed 20px inline status-dot size only inside the activity
+   UI so the animated glyph can never dominate or resize the activity row. */
+.activity-lordicon {
+  display: inline-block;
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px;
+}

@@ -73,67 +73,333 @@ class Stage:
 
 
 # Knowledge Agent
+# Vocabulary: research, literature, evidence, sources, findings, relevance,
+# technical topics, research criteria, synthesis.
 KNOWLEDGE_STAGES: dict[str, Stage] = {
-    "start": Stage(STAGE_UNDERSTANDING, ("Understanding the research needs",)),
-    "identify": Stage(STAGE_IDENTIFYING, ("Identifying information requirements",)),
-    "search": Stage(STAGE_SEARCHING, ("Searching academic sources", "Continuing the source search…")),
-    "review": Stage(STAGE_REVIEWING, ("Reviewing the findings", "Assessing the reviewed sources")),
-    "compare": Stage(STAGE_COMPARING, ("Comparing useful sources", "Connecting key insights")),
-    "synthesize": Stage(STAGE_SYNTHESIZING, ("Synthesizing the research",)),
-    "finalize": Stage(STAGE_FINALIZING, ("Finalizing the research",)),
+    "start": Stage(
+        STAGE_UNDERSTANDING,
+        (
+            "Interpreting the project's research objectives",
+            "Mapping the questions that need external evidence",
+            "Determining which technical areas require deeper investigation",
+        ),
+    ),
+    "identify": Stage(
+        STAGE_IDENTIFYING,
+        (
+            "Defining the information needed to support the project direction",
+            "Identifying the technical topics that require evidence",
+            "Establishing the research criteria for the searches ahead",
+        ),
+    ),
+    "search": Stage(
+        STAGE_SEARCHING,
+        (
+            "Searching academic sources for relevant evidence",
+            "Exploring research literature around the project's core topic",
+            "Looking across scholarly sources for applicable findings",
+            "Expanding the search across related research areas",
+            "Probing deeper into technical literature for supporting material",
+        ),
+    ),
+    "review": Stage(
+        STAGE_REVIEWING,
+        (
+            "Assessing the relevance of the retrieved research",
+            "Reviewing sources against the project's research criteria",
+            "Examining the strongest findings from the retrieved literature",
+            "Filtering the results for useful technical evidence",
+            "Weighing how well each source matches the research questions",
+        ),
+    ),
+    "compare": Stage(
+        STAGE_COMPARING,
+        (
+            "Comparing evidence across the most relevant sources",
+            "Cross-checking findings for consistency and relevance",
+            "Connecting related findings across the reviewed literature",
+            "Weighing which research insights best support the project",
+            "Tracing how the collected evidence fits together",
+        ),
+    ),
+    "synthesize": Stage(
+        STAGE_SYNTHESIZING,
+        (
+            "Synthesizing the strongest research insights",
+            "Connecting the evidence into a coherent research foundation",
+            "Consolidating the findings into actionable project knowledge",
+        ),
+    ),
+    "finalize": Stage(
+        STAGE_FINALIZING,
+        (
+            "Finalizing the research foundation",
+            "Trimming the research into a clear foundation",
+        ),
+    ),
     "complete": Stage(STAGE_COMPLETED, ("Research complete",)),
     "fail": Stage(STAGE_FAILED, ("Research interrupted",)),
-    "working": Stage(STAGE_WORKING, ("Continuing to synthesize the research…", "Still working through the findings…")),
+    "working": Stage(
+        STAGE_WORKING,
+        (
+            "Reviewing evidence as it continues to arrive",
+            "Checking the latest retrieval against the research criteria",
+            "Mapping how the newest findings fit the picture",
+            "Consolidating what has been learned so far",
+        ),
+    ),
 }
 
 # Dataset Agent
+# Vocabulary: datasets, data requirements, modalities, task fit, availability,
+# quality, relevance, coverage, candidate datasets, suitability.
 DATASET_STAGES: dict[str, Stage] = {
-    "start": Stage(STAGE_UNDERSTANDING, ("Understanding the data requirements",)),
-    "identify": Stage(STAGE_IDENTIFYING, ("Identifying useful dataset characteristics",)),
-    "search": Stage(STAGE_SEARCHING, ("Searching for datasets", "Extending the dataset search…")),
-    "review": Stage(STAGE_REVIEWING, ("Reviewing promising datasets", "Checking candidate quality")),
-    "compare": Stage(STAGE_COMPARING, ("Comparing dataset matches", "Checking relevance of the candidates")),
-    "synthesize": Stage(STAGE_NARROWING, ("Narrowing the best options",)),
-    "finalize": Stage(STAGE_FINALIZING, ("Finalizing dataset recommendations",)),
+    "start": Stage(
+        STAGE_UNDERSTANDING,
+        (
+            "Interpreting what data the project needs",
+            "Reviewing the data implications of the project",
+            "Clarifying the data requirements up front",
+        ),
+    ),
+    "identify": Stage(
+        STAGE_IDENTIFYING,
+        (
+            "Defining the criteria for a suitable dataset",
+            "Determining the coverage and format needed",
+            "Identifying the dataset characteristics that matter",
+        ),
+    ),
+    "search": Stage(
+        STAGE_SEARCHING,
+        (
+            "Searching for candidate datasets",
+            "Looking across dataset repositories for usable sources",
+            "Exploring available datasets that match the criteria",
+            "Scouting data sources for relevant coverage",
+            "Expanding the dataset search across related collections",
+        ),
+    ),
+    "review": Stage(
+        STAGE_REVIEWING,
+        (
+            "Reviewing promising dataset options",
+            "Checking candidate availability and quality",
+            "Assessing each dataset's fit for the task",
+            "Verifying coverage, format, and licensing of the candidates",
+        ),
+    ),
+    "compare": Stage(
+        STAGE_COMPARING,
+        (
+            "Comparing datasets against the requirements",
+            "Ranking the candidates by task fit and quality",
+            "Cross-checking dataset coverage and suitability",
+            "Weighing the strongest dataset matches",
+        ),
+    ),
+    "synthesize": Stage(
+        STAGE_NARROWING,
+        (
+            "Narrowing the best dataset options",
+            "Shortlisting the datasets that meet the criteria",
+        ),
+    ),
+    "finalize": Stage(
+        STAGE_FINALIZING,
+        (
+            "Finalizing the dataset recommendations",
+            "Locking in the recommended datasets",
+        ),
+    ),
     "complete": Stage(STAGE_COMPLETED, ("Datasets identified",)),
     "fail": Stage(STAGE_FAILED, ("Dataset search interrupted",)),
-    "working": Stage(STAGE_WORKING, ("Continuing to evaluate candidates…", "Still checking dataset options…")),
+    "working": Stage(
+        STAGE_WORKING,
+        (
+            "Rechecking candidate datasets as results land",
+            "Verifying the latest candidates against the requirements",
+            "Refining the dataset shortlist",
+            "Confirming coverage of the candidates found so far",
+        ),
+    ),
 }
 
 # Architecture Agent
+# Vocabulary: architecture, components, system boundaries, architectural
+# patterns, technology choices, integration, scalability, trade-offs, design
+# constraints, system structure.
 ARCHITECTURE_STAGES: dict[str, Stage] = {
-    "start": Stage(STAGE_UNDERSTANDING, ("Understanding the project structure",)),
-    "identify": Stage(STAGE_IDENTIFYING, ("Identifying core components",)),
-    "search": Stage(STAGE_EXPLORING, ("Exploring architectural options", "Surveying additional design patterns")),
-    "review": Stage(STAGE_REVIEWING, ("Reviewing candidate architectures", "Assessing the reference designs")),
-    "compare": Stage(STAGE_COMPARING, ("Comparing approaches", "Weighing design trade-offs")),
-    "synthesize": Stage(STAGE_DEFINING, ("Defining the architecture",)),
-    "finalize": Stage(STAGE_FINALIZING, ("Finalizing the design",)),
+    "start": Stage(
+        STAGE_UNDERSTANDING,
+        (
+            "Interpreting the system's goals and constraints",
+            "Mapping the boundaries of the solution",
+            "Understanding how the pieces must fit together",
+        ),
+    ),
+    "identify": Stage(
+        STAGE_IDENTIFYING,
+        (
+            "Defining the system's key components",
+            "Establishing the component responsibilities",
+            "Identifying the integration points between parts",
+        ),
+    ),
+    "search": Stage(
+        STAGE_EXPLORING,
+        (
+            "Exploring viable architectural patterns",
+            "Surveying design patterns that fit the constraints",
+            "Scouting integration approaches for the stack",
+            "Probing scalability approaches for the design",
+            "Reviewing technology options within the constraints",
+        ),
+    ),
+    "review": Stage(
+        STAGE_REVIEWING,
+        (
+            "Reviewing candidate architectures",
+            "Assessing each approach against the constraints",
+            "Checking the reference designs for fit",
+            "Evaluating integration and scalability of the options",
+        ),
+    ),
+    "compare": Stage(
+        STAGE_COMPARING,
+        (
+            "Comparing architectural approaches",
+            "Weighing the trade-offs between designs",
+            "Cross-checking scalability and maintainability",
+            "Balancing simplicity against future growth",
+        ),
+    ),
+    "synthesize": Stage(
+        STAGE_DEFINING,
+        (
+            "Assembling the components into a coherent structure",
+            "Locking the component boundaries and interactions",
+            "Defining the architecture around the constraints",
+        ),
+    ),
+    "finalize": Stage(
+        STAGE_FINALIZING,
+        (
+            "Finalizing the design",
+            "Confirming the architecture decisions",
+        ),
+    ),
     "complete": Stage(STAGE_COMPLETED, ("Architecture defined",)),
     "fail": Stage(STAGE_FAILED, ("Architecture design interrupted",)),
-    "working": Stage(STAGE_WORKING, ("Continuing to evaluate architecture options…", "Still weighing design trade-offs…")),
+    "working": Stage(
+        STAGE_WORKING,
+        (
+            "Re-examining the design options",
+            "Rechecking trade-offs across the candidates",
+            "Firming up the component boundaries",
+            "Sanity-checking the evolving structure",
+        ),
+    ),
 }
 
 # Roadmap Agent
+# Vocabulary: implementation phases, dependencies, sequencing, milestones,
+# development stages, priorities, delivery order, prerequisites.
 ROADMAP_STAGES: dict[str, Stage] = {
-    "start": Stage(STAGE_UNDERSTANDING, ("Understanding the project scope",)),
-    "identify": Stage(STAGE_IDENTIFYING, ("Identifying implementation stages",)),
-    "synthesize": Stage(STAGE_STRUCTURING, ("Structuring development phases",)),
-    "finalize": Stage(STAGE_FINALIZING, ("Finalizing the roadmap",)),
+    "start": Stage(
+        STAGE_UNDERSTANDING,
+        (
+            "Clarifying the delivery milestones",
+            "Interpreting what the project must deliver",
+            "Understanding the scope to be sequenced",
+        ),
+    ),
+    "identify": Stage(
+        STAGE_IDENTIFYING,
+        (
+            "Breaking the work into development phases",
+            "Defining the milestones to sequence",
+            "Identifying the implementation stages",
+        ),
+    ),
+    "synthesize": Stage(
+        STAGE_STRUCTURING,
+        (
+            "Ordering the implementation by dependencies",
+            "Sequencing the phases by prerequisites",
+            "Grouping work into deliverable milestones",
+            "Arranging the stages by priority and dependency",
+            "Structuring the development phases in delivery order",
+        ),
+    ),
+    "finalize": Stage(
+        STAGE_FINALIZING,
+        (
+            "Finalizing the roadmap",
+            "Confirming the delivery order",
+        ),
+    ),
     "complete": Stage(STAGE_COMPLETED, ("Roadmap completed",)),
     "fail": Stage(STAGE_FAILED, ("Roadmap planning interrupted",)),
-    "working": Stage(STAGE_WORKING, ("Organizing dependencies…", "Structuring development phases…", "Refining the implementation order…")),
+    "working": Stage(
+        STAGE_WORKING,
+        (
+            "Reordering phases as dependencies settle",
+            "Rechecking the dependency chains",
+            "Clarifying the milestones and their order",
+            "Refining the delivery sequence",
+        ),
+    ),
 }
 
 # System Design Agent
+# Vocabulary: entities, relationships, data flow, system structure,
+# responsibilities, boundaries, interactions, dependencies, schema/design.
 SYSTEM_DESIGN_STAGES: dict[str, Stage] = {
-    "start": Stage(STAGE_UNDERSTANDING, ("Understanding the requirements",)),
-    "identify": Stage(STAGE_IDENTIFYING, ("Identifying entities and relationships",)),
-    "synthesize": Stage(STAGE_STRUCTURING, ("Structuring the system design",)),
-    "finalize": Stage(STAGE_FINALIZING, ("Finalizing the system design",)),
+    "start": Stage(
+        STAGE_UNDERSTANDING,
+        (
+            "Interpreting the functional requirements",
+            "Mapping what the system must support",
+            "Understanding the interactions to design for",
+        ),
+    ),
+    "identify": Stage(
+        STAGE_IDENTIFYING,
+        (
+            "Defining the core entities",
+            "Establishing how entities relate",
+            "Identifying the system's responsibilities and boundaries",
+        ),
+    ),
+    "synthesize": Stage(
+        STAGE_STRUCTURING,
+        (
+            "Laying out the data model and its relationships",
+            "Defining component boundaries and data flow",
+            "Arranging entities, responsibilities, and interactions",
+            "Drafting the schema and its connections",
+            "Structuring the system design around its dependencies",
+        ),
+    ),
+    "finalize": Stage(
+        STAGE_FINALIZING,
+        (
+            "Finalizing the system design",
+            "Confirming the schema and component boundaries",
+        ),
+    ),
     "complete": Stage(STAGE_COMPLETED, ("System design completed",)),
     "fail": Stage(STAGE_FAILED, ("System design interrupted",)),
-    "working": Stage(STAGE_WORKING, ("Structuring the system design…", "Reviewing the design…", "Refining relationships…", "Preparing the final diagram…")),
+    "working": Stage(
+        STAGE_WORKING,
+        (
+            "Refining the entity relationships",
+            "Verifying the data flow across boundaries",
+            "Rechecking component responsibilities",
+            "Polishing the schema details",
+        ),
+    ),
 }
 
 AGENT_STAGES: dict[str, dict[str, Stage]] = {
