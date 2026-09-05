@@ -27,6 +27,7 @@ class WorkflowRunStatus(str, enum.Enum):
     RUNNING = "RUNNING"
     COMPLETED = "COMPLETED"
     FAILED = "FAILED"
+    CANCELLED = "CANCELLED"
 
 
 class WorkflowRun(SQLModel, table=True):

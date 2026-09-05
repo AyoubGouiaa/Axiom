@@ -1,42 +1,50 @@
 import type { DatasetResult, DatasetEntry } from "@/lib/api/types";
 import ExternalLink from "@/components/ui/external-link";
 
-function DatasetCard({ dataset }: { dataset: DatasetEntry }) {
+function Dataset({ dataset }: { dataset: DatasetEntry }) {
+  const meta = [
+    dataset.size ? `Size: ${dataset.size}` : null,
+    dataset.format ? `Format: ${dataset.format}` : null,
+    dataset.license ? `License: ${dataset.license}` : null,
+  ].filter(Boolean);
+
   return (
-    <div className="rounded-xl border border-bg-muted bg-bg-warm/50 p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <h4 className="font-sans text-[15px] font-medium leading-snug text-text-primary">
+    <article className="border-b border-bg-muted pb-12 last-of-type:border-0 last-of-type:pb-0">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5">
+        <h4 className="font-sans text-[18px] font-semibold leading-snug tracking-tight text-text-primary sm:text-[20px]">
           {dataset.name}
         </h4>
-        <span className="shrink-0 rounded-full border border-bg-muted bg-bg-soft/60 px-2.5 py-0.5 font-sans text-[11px] uppercase tracking-wider text-text-tertiary">
+        <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-text-tertiary">
           {dataset.domain}
         </span>
       </div>
 
-      <p className="mt-1 font-sans text-[13px] text-text-secondary">
-        {dataset.provider}
-      </p>
+      {dataset.provider && (
+        <p className="mt-2 font-sans text-[13px] leading-relaxed text-text-tertiary">
+          {dataset.provider}
+        </p>
+      )}
 
-      <p className="mt-3 font-sans text-[14px] leading-relaxed text-text-secondary">
+      <p className="mt-4 max-w-3xl font-sans text-[15px] leading-[1.75] text-text-secondary">
         {dataset.description}
       </p>
 
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-sans text-[12px] text-text-tertiary">
-        {dataset.size && <span>Size: {dataset.size}</span>}
-        {dataset.format && <span>Format: {dataset.format}</span>}
-        {dataset.license && <span>License: {dataset.license}</span>}
-      </div>
+      {meta.length > 0 && (
+        <p className="mt-4 font-sans text-[13px] leading-relaxed text-text-tertiary">
+          {meta.join(" · ")}
+        </p>
+      )}
 
       {dataset.characteristics.length > 0 && (
-        <div className="mt-3">
-          <p className="mb-1 font-sans text-[11px] uppercase tracking-wider text-text-tertiary">
+        <div className="mt-5">
+          <p className="mb-2.5 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
             Characteristics
           </p>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-x-2 gap-y-1">
             {dataset.characteristics.map((c, i) => (
               <span
                 key={i}
-                className="rounded-md border border-bg-muted bg-bg-soft/40 px-2 py-0.5 font-sans text-[12px] text-text-secondary"
+                className="rounded-full border border-bg-muted bg-bg-warm/50 px-2.5 py-0.5 font-sans text-[12px] text-text-secondary"
               >
                 {c}
               </span>
@@ -46,14 +54,14 @@ function DatasetCard({ dataset }: { dataset: DatasetEntry }) {
       )}
 
       {dataset.use_case && (
-        <p className="mt-3 rounded-lg bg-bg-soft/50 px-3.5 py-2.5 font-sans text-[13px] leading-relaxed text-text-secondary italic">
+        <p className="mt-5 max-w-3xl border-l-2 border-bg-muted pl-5 font-sans text-[14px] italic leading-[1.7] text-text-secondary">
           {dataset.use_case}
         </p>
       )}
 
       {dataset.relevance && (
-        <p className="mt-2 font-sans text-[13px] leading-relaxed text-text-tertiary">
-          {dataset.relevance}
+        <p className="mt-4 max-w-3xl font-sans text-[14px] leading-[1.7] text-text-tertiary">
+          Relevance: {dataset.relevance}
         </p>
       )}
 
@@ -63,10 +71,10 @@ function DatasetCard({ dataset }: { dataset: DatasetEntry }) {
         </p>
       )}
 
-      <div className="mt-4">
+      <div className="mt-5">
         <ExternalLink href={dataset.url}>Open dataset</ExternalLink>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -77,16 +85,16 @@ export default function DatasetArtifact({
 }) {
   if (content.datasets.length === 0) {
     return (
-      <p className="font-sans text-[14px] text-text-tertiary italic">
+      <p className="font-sans text-[15px] text-text-tertiary italic">
         No datasets found.
       </p>
     );
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-12">
       {content.datasets.map((dataset, i) => (
-        <DatasetCard key={i} dataset={dataset} />
+        <Dataset key={i} dataset={dataset} />
       ))}
     </div>
   );

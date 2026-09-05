@@ -13,6 +13,28 @@ engine = create_engine(
 )
 
 
+def ensure_cancelled_enum() -> None:
+    """Add CANCELLED to the workflow_run_status PostgreSQL enum if missing.
+
+    SQLModel's create_all does not alter existing enum types. This runs once
+    at startup and is idempotent.
+    """
+    from sqlalchemy import text
+
+    with Session(engine) as s:
+        try:
+            s.execute(
+                text(
+                    "ALTER TYPE workflow_run_status "
+                    "ADD VALUE IF NOT EXISTS 'CANCELLED'"
+                )
+            )
+            s.commit()
+        except Exception:
+            # Enum type may not exist yet (fresh DB) or already has the value.
+            s.rollback()
+
+
 def get_session() -> Generator[Session, None, None]:
     """Yield a request-scoped session.
 

@@ -11,47 +11,47 @@ const SOURCE_LABELS: Record<string, string> = {
   other: "Other",
 };
 
-function PaperCard({ paper }: { paper: ResearchPaper }) {
+function Paper({ paper }: { paper: ResearchPaper }) {
+  const metadata = [
+    paper.authors.length > 0 ? paper.authors.join(", ") : null,
+    [paper.publisher, paper.publication_date].filter(Boolean).join(" · ") ||
+      null,
+  ].filter(Boolean);
+
   return (
-    <div className="rounded-xl border border-bg-muted bg-bg-warm/50 p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <h4 className="font-sans text-[15px] font-medium leading-snug text-text-primary">
+    <article className="border-b border-bg-muted pb-12 last-of-type:border-0 last-of-type:pb-0">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5">
+        <h4 className="font-sans text-[18px] font-semibold leading-snug tracking-tight text-text-primary sm:text-[20px]">
           {paper.title}
         </h4>
-        <span className="shrink-0 rounded-full border border-bg-muted bg-bg-soft/60 px-2.5 py-0.5 font-sans text-[11px] uppercase tracking-wider text-text-tertiary">
+        <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-text-tertiary">
           {SOURCE_LABELS[paper.source_type] ?? paper.source_type}
         </span>
       </div>
 
-      {paper.authors.length > 0 && (
-        <p className="mt-2 font-sans text-[13px] text-text-secondary">
-          {paper.authors.join(", ")}
+      {metadata.length > 0 && (
+        <p className="mt-2 font-sans text-[13px] leading-relaxed text-text-tertiary">
+          {metadata.join(" · ")}
         </p>
       )}
 
-      {(paper.publication_date || paper.publisher) && (
-        <p className="mt-1 font-sans text-[12px] text-text-tertiary">
-          {[paper.publisher, paper.publication_date].filter(Boolean).join(" · ")}
-        </p>
-      )}
-
-      <p className="mt-3 font-sans text-[14px] leading-relaxed text-text-secondary">
+      <p className="mt-4 max-w-3xl font-sans text-[15px] leading-[1.75] text-text-secondary">
         {paper.summary}
       </p>
 
       {paper.findings.length > 0 && (
-        <div className="mt-3">
-          <p className="mb-1 font-sans text-[11px] uppercase tracking-wider text-text-tertiary">
+        <div className="mt-6">
+          <p className="mb-2.5 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-text-tertiary">
             Key findings
           </p>
-          <ul className="space-y-1">
+          <ul className="space-y-2.5">
             {paper.findings.map((f, i) => (
               <li
                 key={i}
-                className="flex gap-2 font-sans text-[13px] leading-relaxed text-text-secondary"
+                className="flex gap-3 font-sans text-[14px] leading-relaxed text-text-primary"
               >
-                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-text-tertiary/50" />
-                {f}
+                <span className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent/40" />
+                <span className="max-w-3xl">{f}</span>
               </li>
             ))}
           </ul>
@@ -59,15 +59,15 @@ function PaperCard({ paper }: { paper: ResearchPaper }) {
       )}
 
       {paper.relevance && (
-        <p className="mt-3 rounded-lg bg-bg-soft/50 px-3.5 py-2.5 font-sans text-[13px] leading-relaxed text-text-secondary italic">
+        <p className="mt-6 max-w-3xl border-l-2 border-bg-muted pl-5 font-sans text-[14px] italic leading-[1.7] text-text-tertiary">
           {paper.relevance}
         </p>
       )}
 
-      <div className="mt-4 flex flex-wrap gap-3">
+      <div className="mt-5">
         <ExternalLink href={paper.url}>Read paper</ExternalLink>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -78,16 +78,16 @@ export default function ResearchArtifact({
 }) {
   if (content.papers.length === 0) {
     return (
-      <p className="font-sans text-[14px] text-text-tertiary italic">
+      <p className="font-sans text-[15px] text-text-tertiary italic">
         No research papers found.
       </p>
     );
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-12">
       {content.papers.map((paper, i) => (
-        <PaperCard key={i} paper={paper} />
+        <Paper key={i} paper={paper} />
       ))}
     </div>
   );

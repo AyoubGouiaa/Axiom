@@ -63,17 +63,17 @@ export default function ArtifactRenderer({
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-16">
       {SECTION_ORDER.map((type) => {
         const artifact = byType.get(type);
         if (!artifact) return null;
 
         return (
-          <section key={type}>
-            <h3 className="mb-4 font-serif italic font-medium text-[clamp(1.25rem,3vw,1.75rem)] leading-tight text-text-primary">
+          <section key={type} className="border-t border-bg-muted pt-10">
+            <h3 className="font-serif italic font-semibold leading-tight text-text-primary text-[clamp(1.85rem,4vw,2.5rem)]">
               {SECTION_LABELS[type]}
             </h3>
-            <div className="border-t border-bg-muted pt-4">
+            <div className="mt-9">
               <RenderArtifact artifact={artifact} />
             </div>
           </section>

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import ProjectShell from "@/components/layout/project-shell";
 import Workspace from "./workspace";
 import type { IdeaComposerHandle } from "./idea-composer";
-import { getSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { getBrowserAccessToken } from "@/lib/supabase/browser";
 import { createProject, type ProjectRead } from "@/lib/api/projects";
 import { ApiError } from "@/lib/api/client";
 
@@ -45,14 +45,18 @@ export default function DashboardApp({
       setCreateError(null);
 
       try {
-        const {
-          data: { session },
-        } = await getSupabaseBrowserClient().auth.getSession();
-        if (!session?.access_token) {
+        const accessToken = await getBrowserAccessToken();
+        if (!accessToken) {
           throw new ApiError(401, "No active session");
         }
 
-        const project = await createProject(value, session.access_token);
+        const project = await createProject(value, accessToken);
+        // Never navigate with an undefined/missing project id — if the
+        // backend returned a project without an id, treat it as a failure
+        // and stop the flow instead of pushing /projects/undefined.
+        if (!project?.id) {
+          throw new ApiError(500, "The created project has no identifier.");
+        }
         setRecent((prev) => [project, ...prev]);
         router.push(`/projects/${project.id}`);
       } catch (error) {

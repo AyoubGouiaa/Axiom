@@ -25,7 +25,6 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException, status
 from sqlmodel import select
 
-from app.agents.orchestrator.run import run_workflow
 from app.core.security import CurrentUserDep
 from app.database.session import SessionDep
 from app.models.artifact import Artifact, ArtifactType
@@ -36,9 +35,7 @@ from app.schemas.artifact import ArtifactRead
 from app.schemas.workflow_run import WorkflowRunRead
 from app.services.persistence import (
     create_workflow_run,
-    finalize_workflow_run,
     persist_artifact,
-    start_workflow_run,
 )
 
 logger = logging.getLogger(__name__)
@@ -115,40 +112,43 @@ async def start_workflow(
     current_user: CurrentUserDep,
     session: SessionDep,
 ) -> WorkflowRun:
-    """Create a WorkflowRun, execute the real LangGraph workflow, and persist it.
+    """Create (or return) the PENDING ``WorkflowRun`` for a project.
 
-    Lifecycle: PENDING -> RUNNING -> COMPLETED (or FAILED on error). The real
-    five agent results are persisted as artifacts via the persistence service.
-    Ownership is enforced on ``project_id`` before anything is created.
+    This endpoint does NOT execute the workflow — it only creates or returns
+    the run in ``PENDING`` state. Live execution is driven by the SSE stream
+    route (``GET .../workflow-runs/{run_id}/stream``), which claims the PENDING
+    run, executes the real LangGraph graph via ``astream_events``, streams the
+    events to the client, and persists the five artifacts.
+
+    Deferring execution here is what makes live streaming possible: the POST
+    returns immediately with a PENDING run, so the SSE connection opens right
+    away with a still-valid access token and receives the real-time execution
+    events. (Executing synchronously here instead would block until the whole
+    workflow completed, letting the access token go stale before the stream
+    could open — the source of the 401.)
+
+    Lifecycle: PENDING -> RUNNING -> COMPLETED (or FAILED), all driven by the
+    stream route.
+
+    Idempotency: if the project already has a PENDING or RUNNING run, that in-
+    flight run is returned (HTTP 200) instead of creating a duplicate. This is
+    the server-side guarantee behind the frontend's auto-start, preventing
+    double execution from navigation/refreshes/remounts/races.
     """
     project = _get_owned_project_or_404(project_id, current_user, session)
 
-    run = create_workflow_run(session, project.id)
-    run = start_workflow_run(session, run)
-
-    try:
-        state = await run_workflow(project.idea)
-        _persist_graph_state(session, run, state)
-    except Exception as exc:  # noqa: BLE001 - must finalize FAILED for any error
-        logger.exception("Workflow run %s failed", run.id)
-        finalize_workflow_run(
-            session,
-            run,
-            status=WorkflowRunStatus.FAILED,
-            error_message=f"{type(exc).__name__}: {exc}",
+    in_flight = session.exec(
+        select(WorkflowRun).where(
+            WorkflowRun.project_id == project.id,
+            WorkflowRun.status.in_(
+                [WorkflowRunStatus.PENDING, WorkflowRunStatus.RUNNING]
+            ),
         )
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Workflow execution failed: {type(exc).__name__}: {exc}",
-        ) from exc
+    ).first()
+    if in_flight is not None:
+        return in_flight
 
-    finalize_workflow_run(
-        session,
-        run,
-        status=WorkflowRunStatus.COMPLETED,
-        executed_agents=_EXECUTED_AGENTS,
-    )
-    return run
+    return create_workflow_run(session, project.id)
 
 
 @router.get("", response_model=list[WorkflowRunRead])

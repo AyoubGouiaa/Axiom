@@ -1,4 +1,9 @@
-export type WorkflowRunStatus = "PENDING" | "RUNNING" | "COMPLETED" | "FAILED";
+export type WorkflowRunStatus =
+  | "PENDING"
+  | "RUNNING"
+  | "COMPLETED"
+  | "FAILED"
+  | "CANCELLED";
 
 export type WorkflowRunRead = {
   id: string;

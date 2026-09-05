@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
   type Ref,
 } from "react";
-import { SendIcon } from "./icons";
+import { SendIcon, StopIcon } from "./icons";
 
 const MAX_HEIGHT = 180;
 
@@ -37,6 +37,11 @@ type IdeaComposerProps = {
   textareaRef?: Ref<IdeaComposerHandle>;
   placeholder?: string;
   disabled?: boolean;
+  /** A workflow is running — the send button becomes a Stop/Cancel button. */
+  running?: boolean;
+  /** A cancellation is in flight — the Stop button is disabled/spinner. */
+  stopping?: boolean;
+  onStop?: () => void;
 };
 
 export default function IdeaComposer({
@@ -46,6 +51,9 @@ export default function IdeaComposer({
   textareaRef,
   placeholder = "Describe your project idea…",
   disabled = false,
+  running = false,
+  stopping = false,
+  onStop,
 }: IdeaComposerProps) {
   const innerRef = useRef<HTMLTextAreaElement>(null);
 
@@ -73,9 +81,11 @@ export default function IdeaComposer({
     return () => window.removeEventListener("resize", onWindowResize);
   }, []);
 
+  const showStop = running || stopping;
+
   const submit = () => {
     const text = value.trim();
-    if (!text || !onSubmit) return;
+    if (!text || !onSubmit || showStop) return;
     onSubmit(text);
   };
 
@@ -107,37 +117,73 @@ export default function IdeaComposer({
         className="composer-scroll w-full resize-none rounded-2xl border border-bg-muted bg-bg-warm/70 py-4 pl-5 pr-14 font-sans text-[15px] leading-relaxed text-text-primary shadow-warm backdrop-blur-sm transition-shadow duration-300 placeholder:text-text-tertiary/70 focus:border-accent/40 focus:outline-none focus:ring-4 focus:ring-accent/10 disabled:opacity-60"
         style={{ maxHeight: MAX_HEIGHT, overflowX: "hidden" }}
       />
-      <button
-        type="submit"
-        disabled={empty || disabled}
-        aria-label={disabled ? "Creating project…" : "Start project"}
-        className="absolute right-2.5 bottom-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-accent text-bg-primary transition-colors duration-200 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-accent"
-      >
-        {disabled ? (
-          <svg
-            aria-hidden="true"
-            className="h-4 w-4 animate-spin"
-            viewBox="0 0 24 24"
-            fill="none"
-          >
-            <circle
-              className="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              strokeWidth="3"
-            />
-            <path
-              className="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-            />
-          </svg>
-        ) : (
-          <SendIcon className="h-4 w-4" />
-        )}
-      </button>
+      {showStop ? (
+        <button
+          type="button"
+          onClick={onStop}
+          disabled={stopping || !onStop}
+          aria-label={stopping ? "Stopping…" : "Stop generation"}
+          title="Stop"
+          className="absolute right-2.5 bottom-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-error text-bg-primary transition-colors duration-200 hover:bg-error-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-error"
+        >
+          {stopping ? (
+            <svg
+              aria-hidden="true"
+              className="h-4 w-4 animate-spin"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="3"
+              />
+              <path
+                className="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+              />
+            </svg>
+          ) : (
+            <StopIcon className="h-4 w-4" />
+          )}
+        </button>
+      ) : (
+        <button
+          type="submit"
+          disabled={empty || disabled}
+          aria-label={disabled ? "Creating project…" : "Start project"}
+          className="absolute right-2.5 bottom-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-accent text-bg-primary transition-colors duration-200 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-accent"
+        >
+          {disabled ? (
+            <svg
+              aria-hidden="true"
+              className="h-4 w-4 animate-spin"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="3"
+              />
+              <path
+                className="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+              />
+            </svg>
+          ) : (
+            <SendIcon className="h-4 w-4" />
+          )}
+        </button>
+      )}
     </form>
   );
 }

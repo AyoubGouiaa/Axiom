@@ -4,8 +4,9 @@ import type { WorkflowRunRead, ArtifactRead } from "./types";
 /**
  * Start the AI workflow for a project.
  *
- * The backend executes the full LangGraph pipeline synchronously and persists
- * the five artifacts. This call blocks until the workflow completes or fails.
+ * Returns a PENDING WorkflowRun immediately (non-blocking). The actual
+ * execution happens over the SSE stream at `/stream`. Polling this run's
+ * status via getWorkflowRuns is optional — the SSE hook drives the UI.
  */
 export function startWorkflow(
   projectId: string,
@@ -13,6 +14,26 @@ export function startWorkflow(
 ): Promise<WorkflowRunRead> {
   return apiPost<Record<string, never>, WorkflowRunRead>(
     `/api/v1/projects/${encodeURIComponent(projectId)}/workflow-runs`,
+    {},
+    accessToken
+  );
+}
+
+/**
+ * Cancel a running workflow for a project.
+ *
+ * The backend sets the run to CANCELLED and cancels the asyncio task. The
+ * resulting run is never treated as a valid result and is never resumed.
+ */
+export function cancelWorkflow(
+  projectId: string,
+  runId: string,
+  accessToken: string
+): Promise<{ status: string; run_id: string }> {
+  return apiPost<Record<string, never>, { status: string; run_id: string }>(
+    `/api/v1/projects/${encodeURIComponent(
+      projectId
+    )}/workflow-runs/${encodeURIComponent(runId)}/cancel`,
     {},
     accessToken
   );

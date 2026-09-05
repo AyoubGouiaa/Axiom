@@ -45,6 +45,19 @@ class Settings(BaseSettings):
     # service-role key or the anon key.
     supabase_jwt_secret: str | None = None
 
+    # Clock-skew leeway (seconds) applied to the JWT time claims when
+    # verifying Supabase access tokens. Tokens are accepted up to this many
+    # seconds BEFORE their declared ``iat``/``nbf`` (covers the local backend
+    # clock running a little behind the Supabase Auth server) and, as a direct
+    # consequence of PyJWT's leeway, up to this many seconds AFTER ``exp``.
+    # This is a small, explicit tolerance — it is NOT a bypass: validation of
+    # ``iat``, ``nbf`` and ``exp`` stays enabled, and any token claiming a
+    # time further in the future (real clock drift) is still rejected.
+    # Keep this at the smallest value that reliably covers local clock skew
+    # (default 30s ≈ industry-standard margin). Prefer synchronising the host
+    # clock (NTP) over raising it.
+    supabase_jwt_leeway: int = 30
+
     # --- Database ---
     # PostgreSQL DSN (Supabase):
     #   postgresql+psycopg://USER:PASSWORD@HOST:PORT/DATABASE
